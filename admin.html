@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RuangBaca admin dashboard - demonstration only. Manage books and microblog posts.">
+  <meta name="theme-color" content="#0F1B36">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Dashboard - RuangBaca</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F1B36'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' font-weight='700' fill='%23F4EBDE' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+  <!-- ===== Login View ===== -->
+  <section id="login-view" aria-labelledby="login-title">
+    <div class="login-card">
+      <div class="login-logo" aria-hidden="true">R</div>
+      <h1 id="login-title">Admin Sign In</h1>
+      <p class="sub">RuangBaca demonstration dashboard</p>
+
+      <form id="login-form" class="login-form" novalidate>
+        <div class="form-row">
+          <label for="username">Username</label>
+          <input type="text" id="username" autocomplete="username" required>
+        </div>
+        <div class="form-row">
+          <label for="password">Password</label>
+          <input type="password" id="password" autocomplete="current-password" required>
+        </div>
+        <div class="login-error is-hidden" id="login-error" role="alert"></div>
+        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+      </form>
+
+      <div class="login-note">
+        <strong>Demonstration only.</strong> Authentication is hard-coded in client-side JavaScript and is NOT production-secure. Use the credentials below to explore the dashboard:
+        <br><br>
+        Username: <strong>admin</strong><br>
+        Password: <strong>ruangbaca123</strong>
+      </div>
+
+      <a href="index.html" class="login-back">&larr; Back to public site</a>
+    </div>
+  </section>
+
+  <!-- ===== App View ===== -->
+  <section id="app-view" aria-labelledby="app-title">
+    <div class="app-shell">
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <span class="mark" aria-hidden="true">R</span>
+          <span>RuangBaca</span>
+        </div>
+        <nav class="sidebar-nav" aria-label="Dashboard navigation">
+          <a href="#dashboard" class="nav-link is-active" data-view="dashboard">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Dashboard
+          </a>
+          <a href="#books" class="nav-link" data-view="books">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            Book Management
+          </a>
+          <a href="#microblog" class="nav-link" data-view="microblog">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Microblog
+          </a>
+          <a href="#categories" class="nav-link" data-view="categories">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+            Categories
+          </a>
+        </nav>
+        <div class="sidebar-foot">
+          <div class="sidebar-user">
+            Signed in as<br>
+            <strong id="current-user">admin</strong>
+          </div>
+          <button id="logout-btn" class="btn btn-outline btn-block" style="color:var(--cream);border-color:rgba(244,235,222,0.3);">
+            Sign Out
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main area -->
+      <main class="main-area">
+        <h1 id="app-title" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">RuangBaca Admin</h1>
+
+        <!-- Dashboard view -->
+        <section class="view is-active" id="view-dashboard" aria-labelledby="view-dashboard-title">
+          <div class="main-head">
+            <div>
+              <h2 id="view-dashboard-title">Dashboard Overview</h2>
+              <p>A quick snapshot of the catalog and microblog.</p>
+            </div>
+            <div class="head-actions">
+              <button id="reset-data-btn" class="btn btn-outline">Reset Demo Data</button>
+            </div>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div class="stat-icon bg-navy" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </div>
+              <div>
+                <div class="stat-num" id="stat-books">0</div>
+                <div class="stat-lbl">Total Books</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon bg-olive" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+              </div>
+              <div>
+                <div class="stat-num" id="stat-categories">0</div>
+                <div class="stat-lbl">Total Categories</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon bg-terracotta" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <div>
+                <div class="stat-num" id="stat-posts">0</div>
+                <div class="stat-lbl">Microblog Posts</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Recently Added Books</h3>
+                <p>The first books in storage order.</p>
+              </div>
+              <a href="#books" class="nav-link" data-view="books" style="color:var(--terracotta);">View all &rarr;</a>
+            </div>
+            <div id="recent-books"></div>
+          </div>
+        </section>
+
+        <!-- Book management view -->
+        <section class="view" id="view-books" aria-labelledby="view-books-title">
+          <div class="main-head">
+            <div>
+              <h2 id="view-books-title">Book Management</h2>
+              <p>Add, edit, and delete books in the catalog.</p>
+            </div>
+            <div class="head-actions">
+              <button id="add-book-btn" class="btn btn-primary">+ Add Book</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>All Books</h3></div>
+            <div id="books-table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- Microblog management view -->
+        <section class="view" id="view-microblog" aria-labelledby="view-microblog-title">
+          <div class="main-head">
+            <div>
+              <h2 id="view-microblog-title">Microblog Management</h2>
+              <p>Create, edit, and delete posts that appear on the public Updates section.</p>
+            </div>
+            <div class="head-actions">
+              <button id="add-post-btn" class="btn btn-primary">+ New Post</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>All Posts</h3></div>
+            <div id="posts-table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- Categories view -->
+        <section class="view" id="view-categories" aria-labelledby="view-categories-title">
+          <div class="main-head">
+            <div>
+              <h2 id="view-categories-title">Book Categories</h2>
+              <p>Read-only overview of the categories defined in storage.</p>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Categories</h3></div>
+            <div id="categories-table-wrap"></div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </section>
+
+  <!-- ===== Book Form Modal ===== -->
+  <div class="modal" id="book-form-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="book-form-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="book-form-title" data-field="form-title">Add New Book</h2>
+        <button class="modal-close" data-action="close-modal" aria-label="Close">&times;</button>
+      </div>
+      <form id="book-form" onsubmit="return false;">
+        <div class="modal-body" data-field="form-body"></div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline" id="book-form-cancel">Cancel</button>
+          <button type="button" class="btn btn-primary" id="book-form-save">Save Book</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Post Form Modal ===== -->
+  <div class="modal" id="post-form-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="post-form-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="post-form-title" data-field="form-title">New Post</h2>
+        <button class="modal-close" data-action="close-modal" aria-label="Close">&times;</button>
+      </div>
+      <form id="post-form" onsubmit="return false;">
+        <div class="modal-body" data-field="form-body"></div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-outline" id="post-form-cancel">Cancel</button>
+          <button type="button" class="btn btn-primary" id="post-form-save">Save Post</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Toast ===== -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ===== Scripts ===== -->
+  <script src="js/storage.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</body>
+</html>
